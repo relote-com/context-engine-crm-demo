@@ -1,0 +1,39 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "context-engine-crm-demo",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // One origin only. The redirect URI is matched EXACTLY by the engine, so a
+  // per-version preview origin would just fail to sign in.
+  "workers_dev": true,
+  "preview_urls": false,
+
+  // Static UI (public/) served by the Workers assets runtime.
+  // run_worker_first keeps the Worker in charge of routing so that
+  // "/" can gate on the session before handing back the SPA shell.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+
+  // Sessions + sub-keyed user records + the read cache all live here.
+  // Create with:  npx wrangler kv namespace create CRM_KV
+  // then paste the returned id below.
+  "kv_namespaces": [
+    { "binding": "CRM_KV", "id": "<your-kv-namespace-id>" }
+  ],
+
+  "vars": {
+    "OIDC_ISSUER": "https://your-engine.example.com",
+    "OIDC_CLIENT_ID": "<your-oidc-client-id>",
+    "MCP_ENDPOINT": "https://your-engine.example.com/mcp",
+    // Public origin of this app. Must match the registered redirect URI's origin.
+    // Leave empty to derive from the incoming request (fine for dev + workers.dev).
+    "APP_BASE_URL": ""
+  }
+  // Secret, set via:  npx wrangler secret put OIDC_CLIENT_SECRET
+}

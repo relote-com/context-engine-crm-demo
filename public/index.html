@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CRM Demo</title>
+<link rel="stylesheet" href="/styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📇</text></svg>" />
+</head>
+<body>
+
+<!-- signed out -->
+<div id="signin" class="signin hidden">
+  <div class="signin-card">
+    <h1>CRM Demo</h1>
+    <p>Contacts, pipeline and conversation notes, stored in your Context Engine.</p>
+    <div id="signin-error"></div>
+    <a class="btn primary lg" href="/auth/login">Sign in with A Context Engine</a>
+  </div>
+</div>
+
+<!-- signed in -->
+<div id="app" class="hidden">
+  <header class="topbar">
+    <h1>CRM Demo</h1>
+    <span class="engine" id="engine-name"></span>
+    <span class="spacer"></span>
+    <span class="who" id="who"></span>
+    <button class="btn ghost" id="logout">Sign out</button>
+  </header>
+
+  <main>
+    <div id="notices"></div>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search contacts by name, company or context…" />
+      <div class="chips" id="status-filters"></div>
+      <button class="btn primary" id="new-contact">New contact</button>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th><th>Company</th><th>Contact</th><th>Status</th><th>Updated</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty hidden" id="empty"></div>
+    </div>
+  </main>
+</div>
+
+<div id="drawer-root"></div>
+<script src="/app.js"></script>
+</body>
+</html>
